@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>TESLA — The Future Is Electric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080808;
+  --surface:#111;
+  --text:#fff;
+  --muted:#a5a5a5;
+  --red:#e82127;
+  --border:rgba(255,255,255,.13);
+  --nav:rgba(8,8,8,.76);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;transition:.3s;
+}
+body.light{
+  --bg:#f5f5f5;--surface:#fff;--text:#111;
+  --muted:#666;--border:rgba(0,0,0,.15);
+  --nav:rgba(245,245,245,.85);
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+img{display:block;width:100%;object-fit:cover}
+.container{width:min(1180px,90%);margin:auto}
+.section{padding:110px 0}
+.eyebrow{
+  color:var(--red);font-size:11px;font-weight:800;
+  letter-spacing:4px;text-transform:uppercase;margin-bottom:18px
+}
+.section-title{
+  font-size:clamp(35px,6vw,65px);
+  font-weight:800;letter-spacing:-3px;line-height:1.05
+}
+.section-desc{color:var(--muted);line-height:1.8;margin-top:18px;max-width:600px}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;
+  gap:10px;padding:15px 27px;border-radius:3px;
+  font-size:11px;font-weight:800;letter-spacing:1.5px;
+  text-transform:uppercase;border:1px solid transparent;
+  transition:.3s;
+}
+.btn-red{background:var(--red);color:white}
+.btn-red:hover{background:#c4141b;transform:translateY(-3px)}
+.btn-outline{border-color:rgba(255,255,255,.65);color:white}
+.btn-outline:hover{background:white;color:#111}
+.btn-dark{background:#111;color:white}
+.btn-dark:hover{background:var(--red)}
+/* NAVBAR */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:var(--nav);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:7px}
+.logo span{color:var(--red)}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{
+  font-size:10px;font-weight:700;letter-spacing:1px;
+  color:var(--text);opacity:.85;transition:.2s
+}
+.nav-links a:hover{color:var(--red)}
+.nav-actions{display:flex;align-items:center;gap:15px}
+.theme-btn,.menu-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--text);width:38px;height:38px;border-radius:50%;
+  font-size:17px
+}
+.menu-btn{display:none}
+/* HERO */
+.hero{
+  height:100vh;min-height:680px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+  linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.2) 40%,#080808 100%),
+  url("https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=2200&q=90")
+  center/cover;
+  transform:scale(1.04);animation:heroZoom 12s ease-in-out infinite alternate
+}
+@keyframes heroZoom{to{transform:scale(1.12)}}
+.hero-content{position:relative;z-index:2;padding:100px 20px 30px;color:white}
+.hero-tag{font-size:11px;letter-spacing:5px;font-weight:700;color:#ddd}
+.hero h1{
+  font-size:clamp(48px,10vw,120px);font-weight:900;
+  letter-spacing:-7px;line-height:.95;margin:24px 0
+}
+.hero h1 span{color:var(--red)}
+.hero-content p{font-size:14px;color:#ddd;letter-spacing:2px;margin-bottom:35px}
+.hero-buttons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.scroll-hint{
+  position:absolute;bottom:35px;left:50%;transform:translateX(-50%);
+  color:white;font-size:9px;letter-spacing:3px;z-index:2
+}
+.scroll-hint:after{
+  content:"";display:block;width:1px;height:35px;
+  background:white;margin:12px auto 0;animation:scrollLine 1.5s infinite
+}
+@keyframes scrollLine{50%{transform:scaleY(.4);transform-origin:top}}
+/* MODELS */
+.models-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:45px}
+.model-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.model-card{
+  position:relative;min-height:380px;border-radius:5px;overflow:hidden;
+  background:#171717;isolation:isolate
+}
+.model-card img{
+  position:absolute;inset:0;height:100%;transition:transform .8s;
+}
+.model-card:hover img{transform:scale(1.07)}
+.model-card:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.95),transparent 75%);
+  z-index:0
+}
+.model-info{position:absolute;bottom:27px;left:28px;right:28px;z-index:1;color:white}
+.model-info h3{font-size:30px;font-weight:800;letter-spacing:-1px}
+.model-info p{font-size:12px;color:#ccc;margin:8px 0 18px}
+.model-stats{display:flex;gap:27px;margin-bottom:20px}
+.model-stats strong{display:block;font-size:17px}
+.model-stats small{font-size:9px;color:#bbb;letter-spacing:1px}
+.model-info .btn{padding:12px 20px}
+/* CYBERTRUCK */
+.cyber{
+  min-height:650px;position:relative;display:flex;
+  align-items:center;overflow:hidden;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.2)),
+  url("https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=2200&q=90")
+  center/cover;
+}
+.cyber-content{position:relative;z-index:2;color:white;max-width:550px;padding:100px 0}
+.cyber h2{font-size:clamp(55px,9vw,100px);font-weight:900;letter-spacing:-6px;line-height:.9}
+.cyber h2 span{color:var(--red)}
+.cyber p{color:#bbb;line-height:1.8;margin:25px 0 30px}
+/* TECHNOLOGY */
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:45px}
+.tech-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:30px 23px;border-radius:5px;transition:.3s
+}
+.tech-card:hover{transform:translateY(-8px);border-color:var(--red)}
+.tech-icon{font-size:30px;margin-bottom:24px}
+.tech-card h3{font-size:17px;margin-bottom:12px}
+.tech-card p{font-size:12px;color:var(--muted);line-height:1.8}
+/* PERFORMANCE */
+.performance{
+  background:linear-gradient(130deg,#151515,#080808);
+  color:white;position:relative;overflow:hidden
+}
+.performance:before{
+  content:"";position:absolute;width:500px;height:500px;
+  border:1px solid rgba(232,33,39,.2);border-radius:50%;
+  right:-150px;top:-200px;box-shadow:0 0 0 60px rgba(232,33,39,.025),0 0 0 120px rgba(232,33,39,.02)
+}
+.performance .container{position:relative}
+.performance .section-desc{color:#aaa}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:55px}
+.stat{
+  padding:30px 20px;border-top:1px solid rgba(255,255,255,.3);
+}
+.stat strong{font-size:clamp(28px,4vw,48px);display:block;letter-spacing:-2px}
+.stat strong span{color:var(--red)}
+.stat p{font-size:10px;color:#aaa;letter-spacing:2px;margin-top:12px}
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:45px}
+.gallery-item{height:260px;overflow:hidden;cursor:pointer;position:relative;border-radius:3px}
+.gallery-item img{height:100%;transition:.6s}
+.gallery-item:hover img{transform:scale(1.1);filter:brightness(.75)}
+.gallery-item:after{
+  content:"VIEW IMAGE +";position:absolute;bottom:17px;left:17px;
+  color:white;font-size:10px;letter-spacing:2px;opacity:0;transition:.3s
+}
+.gallery-item:hover:after{opacity:1}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-image{height:490px;border-radius:4px;overflow:hidden}
+.about-image img{height:100%;transition:.6s}
+.about-image:hover img{transform:scale(1.04)}
+.about-text p{color:var(--muted);line-height:1.9;font-size:14px;margin:20px 0}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:30px}
+.about-point{border-left:2px solid var(--red);padding:8px 15px}
+.about-point strong{display:block;font-size:21px}
+.about-point small{color:var(--muted);font-size:10px;letter-spacing:1px}
+/* CONTACT */
+.contact{background:var(--surface)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;margin-top:45px}
+.contact-info p{color:var(--muted);line-height:1.8;margin-top:20px}
+.contact-detail{margin-top:30px}
+.contact-detail div{margin:20px 0}
+.contact-detail small{color:var(--red);letter-spacing:2px;font-size:10px}
+.contact-detail p{margin:5px 0;color:var(--text)}
+.contact-form{display:grid;gap:13px}
+.contact-form input,.contact-form textarea{
+  width:100%;padding:16px;background:var(--bg);
+  color:var(--text);border:1px solid var(--border);
+  outline:none;font:inherit;font-size:12px;border-radius:3px
+}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--red)}
+.contact-form textarea{height:130px;resize:vertical}
+.form-message{font-size:12px;color:#2dbd76;min-height:18px}
+/* FOOTER */
+footer{background:#050505;color:white;padding:55px 0 25px}
+.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:40px}
+.footer-brand h2{font-size:28px;letter-spacing:7px}
+.footer-brand p{font-size:11px;color:#888;margin-top:12px}
+.footer-links{display:flex;gap:35px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:#aaa;transition:.2s}
+.footer-links a:hover{color:var(--red)}
+.footer-bottom{
+  border-top:1px solid #252525;padding-top:22px;
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+  color:#777;font-size:10px
+}
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;inset:0;background:rgba(0,0,0,.95);
+  z-index:2000;display:none;align-items:center;justify-content:center;padding:30px
+}
+.lightbox.active{display:flex}
+.lightbox img{max-width:1000px;max-height:85vh;object-fit:contain}
+.lightbox-close{
+  position:absolute;right:30px;top:25px;background:none;
+  color:white;border:0;font-size:35px
+}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* LOADER */
+.loader{
+  position:fixed;inset:0;background:#080808;z-index:3000;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s,visibility .6s
+}
+.loader.done{opacity:0;visibility:hidden}
+.loader-logo{font-size:35px;font-weight:900;letter-spacing:12px;color:white}
+.loader-logo span{color:var(--red)}
+.loader-line{height:2px;width:150px;background:#333;margin:22px auto;overflow:hidden}
+.loader-line:after{content:"";display:block;width:40%;height:100%;background:var(--red);animation:load 1s infinite}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{gap:13px}
+  .nav-links a{font-size:9px}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .nav{height:65px}
+  .menu-btn{display:block}
+  .nav-links{
+    position:absolute;top:65px;left:0;width:100%;
+    background:var(--bg);border-bottom:1px solid var(--border);
+    display:none;flex-direction:column;align-items:stretch;
+    padding:20px 6%;gap:0
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:15px 0;border-bottom:1px solid var(--border);font-size:12px}
+  .hero{min-height:620px}
+  .hero h1{letter-spacing:-3px}
+  .section{padding:75px 0}
+  .models-head{display:block}
+  .models-head .btn{margin-top:20px}
+  .model-grid{grid-template-columns:1fr}
+  .model-card{min-height:350px}
+  .cyber{min-height:550px}
+  .tech-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item{height:180px}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}
+  .about-image{height:320px}
+  .footer-links{gap:18px}
+}
+@media(max-width:420px){
+  .tech-grid,.stats-grid{grid-template-columns:1fr 1fr}
+  .model-stats{gap:15px}
+  .model-info{left:20px;right:20px}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item{height:230px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+  <div>
+    <div class="loader-logo">T<span>ESLA</span></div>
+    <div class="loader-line"></div>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">T<span>ESLA</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#models">MODELS</a>
+      <a href="#cybertruck">CYBERTRUCK</a>
+      <a href="#technology">TECHNOLOGY</a>
+      <a href="#gallery">GALLERY</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">THE NEXT GENERATION OF MOBILITY</div>
+    <h1>THE FUTURE<br>IS <span>ELECTRIC.</span></h1>
+    <p>INNOVATION. PERFORMANCE. SUSTAINABILITY.</p>
+    <div class="hero-buttons">
+      <a href="#models" class="btn btn-red">Explore Models ↗</a>
+      <a href="#technology" class="btn btn-outline">Discover More</a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL TO EXPLORE</div>
+</section>
+
+<!-- MODELS -->
+<section class="section" id="models">
+  <div class="container">
+    <div class="models-head reveal">
+      <div>
+        <div class="eyebrow">OUR COLLECTION</div>
+        <h2 class="section-title">Designed to<br>inspire.</h2>
+      </div>
+      <a href="#contact" class="btn btn-outline">Find Your Tesla ↗</a>
+    </div>
+
+    <div class="model-grid">
+      <article class="model-card reveal">
+        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=85" alt="Electric performance sedan" loading="lazy">
+        <div class="model-info">
+          <h3>Model S</h3>
+          <p>Luxury meets electric performance.</p>
+          <div class="model-stats">
+            <div><strong>3.2s</strong><small>0–100 KM/H</small></div>
+            <div><strong>600+</strong><small>KM RANGE*</small></div>
+            <div><strong>AWD</strong><small>DRIVE</small></div>
+          </div>
+          <a href="#contact" class="btn btn-red">Discover Model S</a>
+        </div>
+      </article>
+
+      <article class="model-card reveal">
+        <img src="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=1200&q=85" alt="Modern electric car" loading="lazy">
+        <div class="model-info">
+          <h3>Model 3</h3>
+          <p>Pure electric driving, reimagined.</p>
+          <div class="model-stats">
+            <div><strong>3.1s</strong><small>0–100 KM/H</small></div>
+            <div><strong>500+</strong><small>KM RANGE*</small></div>
+            <div><strong>AWD</strong><small>DRIVE</small></div>
+          </div>
+          <a href="#contact" class="btn btn-red">Discover Model 3</a>
+        </div>
+      </article>
+
+      <article class="model-card reveal">
+        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=85" alt="Electric vehicle" loading="lazy">
+        <div class="model-info">
+          <h3>Model X</h3>
+          <p>Space, technology and bold design.</p>
+          <div class="model-stats">
+            <div><strong>3.9s</strong><small>0–100 KM/H</small></div>
+            <div><strong>500+</strong><small>KM RANGE*</small></div>
+            <div><strong>AWD</strong><small>DRIVE</small></div>
+          </div>
+          <a href="#contact" class="btn btn-red">Discover Model X</a>
+        </div>
+      </article>
+
+      <article class="model-card reveal">
+        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85" alt="Sporty modern car" loading="lazy">
+        <div class="model-info">
+          <h3>Model Y</h3>
+          <p>Versatility for every journey.</p>
+          <div class="model-stats">
+            <div><strong>4.8s</strong><small>0–100 KM/H</small></div>
+            <div><strong>500+</strong><small>KM RANGE*</small></div>
+            <div><strong>AWD</strong><small>DRIVE</small></div>
+          </div>
+          <a href="#contact" class="btn btn-red">Discover Model Y</a>
+        </div>
+      </article>
+    </div>
+    <p style="font-size:10px;color:var(--muted);margin-top:18px">*Illustrative specifications for this demo design. Actual vehicle specifications vary by model and configuration.</p>
+  </div>
+</section>
+
+<!-- CYBERTRUCK -->
+<section class="cyber" id="cybertruck">
+  <div class="container">
+    <div class="cyber-content reveal">
+      <div class="eyebrow">BUILT FOR THE UNEXPECTED</div>
+      <h2>CYBER<span>TRUCK.</span></h2>
+      <p>A bold vision of the future. A distinctive design language, engineered for a new kind of adventure.</p>
+      <a href="#contact" class="btn btn-red">Explore Cybertruck ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="section" id="technology">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">ENGINEERED FOR TOMORROW</div>
+      <h2 class="section-title">Technology<br>without limits.</h2>
+      <p class="section-desc">A connected ecosystem of innovation designed to make every journey smarter, cleaner and more exciting.</p>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-card reveal">
+        <div class="tech-icon">◉</div>
+        <h3>Autopilot</h3>
+        <p>Advanced driver-assistance technology designed to support awareness and convenience.</p>
+      </div>
+      <div class="tech-card reveal">
+        <div class="tech-icon">ϟ</div>
+        <h3>Electric Powertrain</h3>
+        <p>Responsive electric performance with instant torque and smooth acceleration.</p>
+      </div>
+      <div class="tech-card reveal">
+        <div class="tech-icon">▤</div>
+        <h3>Battery Technology</h3>
+        <p>Innovative battery engineering built around efficiency and everyday usability.</p>
+      </div>
+      <div class="tech-card reveal">
+        <div class="tech-icon">⚡</div>
+        <h3>Supercharging</h3>
+        <p>Convenient charging solutions designed to help keep your journey moving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section class="section performance" id="performance">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">PURE ELECTRIC PERFORMANCE</div>
+      <h2 class="section-title">More than<br>just speed.</h2>
+      <p class="section-desc">Experience the possibilities of electric performance. These figures are illustrative design content, not specifications for a particular vehicle.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <strong>2.1<span>s</span></strong>
+        <p>QUICK ACCELERATION*</p>
+      </div>
+      <div class="stat reveal">
+        <strong>600<span>+</span></strong>
+        <p>KM RANGE*</p>
+      </div>
+      <div class="stat reveal">
+        <strong>1,000<span>+</span></strong>
+        <p>HORSEPOWER*</p>
+      </div>
+      <div class="stat reveal">
+        <strong>100<span>%</span></strong>
+        <p>ELECTRIC ENERGY</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">VISUAL EXPERIENCE</div>
+      <h2 class="section-title">A closer look.</h2>
+      <p class="section-desc">Explore the design, details and inspiration behind electric mobility.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Automotive design" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Sports car detail" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=85" alt="Car on the road" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=85" alt="Modern vehicle" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85" alt="Car interior" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85" alt="Automotive exterior" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-image reveal">
+      <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1200&q=85" alt="Modern electric mobility" loading="lazy">
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">THE TESLA VISION</div>
+      <h2 class="section-title">Accelerating<br>the future.</h2>
+      <p>Tesla is known for pushing boundaries in electric vehicles, energy and technology. Its mission is centered on accelerating the world's transition to sustainable energy.</p>
+      <p>From electric vehicles to energy storage and charging infrastructure, innovation is at the heart of the journey.</p>
+      <div class="about-points">
+        <div class="about-point"><strong>01</strong><small>INNOVATION</small></div>
+        <div class="about-point"><strong>02</strong><small>SUSTAINABILITY</small></div>
+        <div class="about-point"><strong>03</strong><small>PERFORMANCE</small></div>
+        <div class="about-point"><strong>04</strong><small>THE FUTURE</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">LET'S CONNECT</div>
+      <h2 class="section-title">Start your<br>next journey.</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Have a question?</h3>
+        <p>Send us a message using the form. This is a front-end demo, so your message will not be sent to Tesla.</p>
+        <div class="contact-detail">
+          <div><small>BRAND</small><p>TESLA</p></div>
+          <div><small>WEBSITE</small><p>tesla.com</p></div>
+          <div><small>FOLLOW THE JOURNEY</small><p>Instagram · YouTube · X</p></div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <input type="text" id="name" placeholder="Your name" required minlength="2">
+        <input type="email" id="email" placeholder="Your email address" required>
+        <input type="text" id="subject" placeholder="Subject" required>
+        <textarea id="message" placeholder="Write your message..." required minlength="5"></textarea>
+        <button type="submit" class="btn btn-red">Send Message ↗</button>
+        <div class="form-message" id="formMessage" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>T<span style="color:#e82127">E</span>SLA</h2>
+        <p>THE FUTURE IS ELECTRIC.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#models">Models</a>
+        <a href="#technology">Technology</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.tesla.com/" target="_blank" rel="noopener">Official Tesla ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TESLA CONCEPT WEBSITE. DEMONSTRATION PROJECT.</span>
+      <span>DESIGNED FOR THE FUTURE.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+  <img src="" alt="Expanded gallery image" id="lightboxImage">
+</div>
+
+<script>
+// PAGE LOADER
+window.addEventListener("load",()=>{
+  setTimeout(()=>document.getElementById("loader").classList.add("done"),500);
+});
+
+// MOBILE MENU
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+  menuBtn.textContent=navLinks.classList.contains("open")?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    navLinks.classList.remove("open");
+    menuBtn.textContent="☰";
+  });
+});
+
+// DARK / LIGHT MODE
+const themeBtn=document.getElementById("themeBtn");
+themeBtn.addEventListener("click",()=>{
+  document.body.classList.toggle("light");
+  themeBtn.textContent=document.body.classList.contains("light")?"☾":"☼";
+});
+
+// SCROLL REVEAL
+const revealObserver=new IntersectionObserver((entries,observer)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+// GALLERY LIGHTBOX
+const lightbox=document.getElementById("lightbox");
+const lightboxImage=document.getElementById("lightboxImage");
+const lightboxClose=document.getElementById("lightboxClose");
+
+document.querySelectorAll(".gallery-item img").forEach(img=>{
+  img.addEventListener("click",()=>{
+    lightboxImage.src=img.src;
+    lightboxImage.alt=img.alt;
+    lightbox.classList.add("active");
+  });
+});
+
+function closeLightbox(){
+  lightbox.classList.remove("active");
+  lightboxImage.src="";
+}
+
+lightboxClose.addEventListener("click",closeLightbox);
+lightbox.addEventListener("click",e=>{
+  if(e.target===lightbox)closeLightbox();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeLightbox();
+});
+
+// CONTACT FORM DEMO VALIDATION
+document.getElementById("contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const name=document.getElementById("name").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const subject=document.getElementById("subject").value.trim();
+  const message=document.getElementById("message").value.trim();
+  const result=document.getElementById("formMessage");
+
+  if(name.length<2||!email.includes("@")||subject.length<2||message.length<5){
+    result.style.color="#e82127";
+    result.textContent="Please check your details and try again.";
+    return;
+  }
+
+  result.style.color="#2dbd76";
+  result.textContent="Thank you, "+name+"! Demo form submitted successfully.";
+  e.target.reset();
+});
+
+// NAVBAR SCROLL EFFECT
+window.addEventListener("scroll",()=>{
+  const header=document.querySelector("header");
+  header.style.boxShadow=window.scrollY>40
+    ?"0 8px 30px rgba(0,0,0,.2)"
+    :"none";
+});
+</script>
+</body>
+</html>
